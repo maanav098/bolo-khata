@@ -17,6 +17,7 @@ let holdMode = false;      // true when the mic was pressed and held
 let pendingAction = null;  // the entry waiting on the countdown
 let countdownTimer = null;
 let awaiting = null;       // a question we asked and expect an answer to
+let networkRetries = 0;    // consecutive speech-service network failures
 
 function load() {
   try {
@@ -51,6 +52,7 @@ const ui = {
   mic: el('mic'), micStatus: el('micStatus'), level: el('level'),
   toast: el('toast'), editbox: el('editbox'), editAmount: el('editAmount'),
   testPanel: el('testPanel'), testList: el('testList'), testInput: el('testInput'),
+  typeInput: el('typeInput'),
   noiseSim: el('noiseSim'), stage: el('stage'),
 };
 
@@ -715,6 +717,7 @@ function setupRecognition() {
   r.maxAlternatives = 3;
 
   r.onstart = () => {
+    networkRetries = 0;
     listening = true;
     ui.mic.classList.add('listening');
     ui.micStatus.textContent = 'सुन रहा हूँ…';
@@ -759,7 +762,18 @@ function setupRecognition() {
     } else if (ev.error === 'no-speech') {
       ui.micStatus.textContent = 'कुछ सुनाई नहीं दिया';
     } else if (ev.error === 'network') {
-      ui.micStatus.textContent = 'नेटवर्क नहीं — टेस्ट मोड चलाएं';
+      /* Chrome streams audio to Google's servers, so this means the speech
+         service was unreachable. One silent retry covers a brief blip; if it
+         fails again we point at the typed box, which needs no network. */
+      if (networkRetries < 1) {
+        networkRetries += 1;
+        ui.micStatus.textContent = 'दोबारा जोड़ रहा हूँ…';
+        setTimeout(() => { if (!listening) startListening(); }, 700);
+      } else {
+        networkRetries = 0;
+        ui.micStatus.textContent = 'नेटवर्क नहीं — नीचे लिखकर चलाएं';
+        ui.typeInput.focus();
+      }
     } else {
       ui.micStatus.textContent = 'तैयार · Ready';
     }
@@ -885,6 +899,23 @@ el('testRun').onclick = () => {
 };
 ui.testInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') el('testRun').click();
+});
+
+/* ---------- typed fallback ---------- */
+
+/* Runs the exact same parser and flow as speech, with full confidence.
+   This is the path that always works: no microphone, no network, no
+   permission prompt. */
+function runTyped() {
+  const v = ui.typeInput.value.trim();
+  if (!v) return;
+  ui.typeInput.value = '';
+  ui.typeInput.blur();
+  process(v, 0.9);
+}
+el('typeRun').onclick = runTyped;
+ui.typeInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') { e.preventDefault(); runTyped(); }
 });
 
 /* ---------- boot ---------- */

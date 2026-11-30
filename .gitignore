@@ -4,3 +4,9 @@ node_modules/
 .DS_Store
 dist/
 docs/*.png
+
+# Kept local, deliberately out of the public repo:
+# the demo script is for recording, the deck is uploaded to the form.
+docs/DEMO-SCRIPT.md
+docs/deck.html
+docs/bolo-khata-deck.pdf
