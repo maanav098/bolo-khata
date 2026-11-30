@@ -1,0 +1,13 @@
+services:
+  bolo-khata:
+    build: .
+    container_name: bolo-khata
+    ports:
+      - "3000:3000"
+    environment:
+      # Optional. The app runs fully without these: speech recognition and
+      # speech output use the browser's Web Speech API. If a key is absent
+      # the app simply never calls that service.
+      - PORT=3000
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+    restart: unless-stopped

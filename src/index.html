@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>बोलो खाता · Bolo Khata</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div id="app">
+
+  <header class="bar">
+    <div class="bar-left">
+      <div class="brand">बोलो खाता</div>
+      <div class="brand-sub">Bolo Khata</div>
+    </div>
+    <div class="bar-right">
+      <div class="total-label">कुल बाकी · Total due</div>
+      <div class="total" id="totalDue">₹0</div>
+    </div>
+  </header>
+
+  <!-- what the app heard, and what it is saying back -->
+  <section class="stage" id="stage">
+
+    <div class="hint" id="hint">
+      <p class="hint-main">माइक दबाकर बोलिए</p>
+      <p class="hint-sub">Hold the mic and speak. Try:<br>
+        <span class="eg">"शर्मा जी, दो किलो चीनी, 240 रुपये उधार"</span></p>
+    </div>
+
+    <div class="transcript" id="transcript" hidden></div>
+
+    <div class="reply" id="reply" hidden>
+      <span class="reply-icon">🔊</span>
+      <span id="replyText"></span>
+    </div>
+
+    <!-- confirmation / clarification card -->
+    <div class="card" id="card" hidden>
+      <div class="card-head">
+        <span class="card-tag" id="cardTag">उधार</span>
+        <span class="card-name" id="cardName"></span>
+      </div>
+      <div class="card-items" id="cardItems"></div>
+      <div class="card-amount" id="cardAmount"></div>
+      <div class="card-note" id="cardNote" hidden></div>
+      <div class="chips" id="chips" hidden></div>
+      <div class="card-foot" id="cardFoot">
+        <button class="btn btn-ghost" id="btnCancel">रद्द करें</button>
+        <button class="btn btn-edit" id="btnEdit">बदलें</button>
+        <button class="btn btn-ok" id="btnSave">
+          <span id="saveLabel">सेव</span>
+          <span class="countdown" id="countdown"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- manual edit fallback, always reachable -->
+    <div class="editbox" id="editbox" hidden>
+      <label>रकम · Amount (₹)</label>
+      <input type="number" id="editAmount" inputmode="numeric">
+      <div class="editbox-foot">
+        <button class="btn btn-ghost" id="btnEditClose">वापस</button>
+        <button class="btn btn-ok" id="btnEditSave">ठीक है</button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- today's entries -->
+  <section class="ledger">
+    <div class="ledger-head">
+      <span>आज के एंट्री · Today</span>
+      <span id="entryCount" class="count">0</span>
+    </div>
+    <div id="entries" class="entries">
+      <p class="empty" id="emptyState">अभी कोई एंट्री नहीं · No entries yet</p>
+    </div>
+  </section>
+
+  <!-- mic -->
+  <div class="mic-wrap">
+    <div class="mic-status" id="micStatus">तैयार · Ready</div>
+    <button class="mic" id="mic" aria-label="Hold to speak">
+      <svg viewBox="0 0 24 24" width="38" height="38" aria-hidden="true">
+        <path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/>
+        <path fill="currentColor" d="M18 12a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.93V22h2v-2.07A8 8 0 0 0 20 12h-2Z"/>
+      </svg>
+      <span class="level" id="level"></span>
+    </button>
+    <div class="mic-hint">दबाकर रखें · hold to speak</div>
+  </div>
+
+  <!-- test mode: lets a reviewer see every flow without a microphone -->
+  <button class="test-toggle" id="testToggle">टेस्ट मोड · Test mode</button>
+
+  <div class="test-panel" id="testPanel" hidden>
+    <div class="test-head">
+      <strong>टेस्ट मोड · Test mode</strong>
+      <button class="test-close" id="testClose">✕</button>
+    </div>
+    <p class="test-note">
+      No microphone needed — these run the exact same parser and flow.
+      Phrases 3 and 4 are meant to fail, to show the recovery paths.
+    </p>
+    <div id="testList"></div>
+    <div class="test-custom">
+      <input id="testInput" placeholder="अपना वाक्य लिखें · type a phrase">
+      <button class="btn btn-ok" id="testRun">चलाएं</button>
+    </div>
+    <label class="test-noise">
+      <input type="checkbox" id="noiseSim">
+      शोर वाली दुकान · simulate a noisy shop (low confidence)
+    </label>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+</div>
+
+<script src="data.js"></script>
+<script src="parser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

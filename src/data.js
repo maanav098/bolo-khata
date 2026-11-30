@@ -1,0 +1,91 @@
+/* Bolo Khata - seed customer data.
+   Every customer carries a Devanagari name (what hi-IN speech recognition
+   returns), a Latin name (what Hinglish recognition returns), and a nickname
+   used out loud to disambiguate two customers with the same first name. */
+
+const SEED_CUSTOMERS = [
+  {
+    id: 'c1',
+    name: 'शर्मा जी',
+    latin: 'Sharma ji',
+    first: 'शर्मा',
+    firstLatin: 'sharma',
+    nickname: null,
+    phone: '9876543201',
+    balance: 900,
+  },
+  {
+    id: 'c2',
+    name: 'वर्मा जी',
+    latin: 'Verma ji',
+    first: 'वर्मा',
+    firstLatin: 'verma',
+    nickname: null,
+    phone: '9876543202',
+    balance: 450,
+  },
+  {
+    id: 'c3',
+    name: 'गुप्ता आंटी',
+    latin: 'Gupta aunty',
+    first: 'गुप्ता',
+    firstLatin: 'gupta',
+    nickname: null,
+    phone: '9876543203',
+    balance: 800,
+  },
+  {
+    id: 'c4',
+    name: 'रमेश किराना',
+    latin: 'Ramesh kirana',
+    first: 'रमेश',
+    firstLatin: 'ramesh',
+    nickname: 'किराना वाले',
+    nicknameLatin: 'kirana wale',
+    phone: '9876543204',
+    balance: 300,
+  },
+  {
+    id: 'c5',
+    name: 'रमेश दूध',
+    latin: 'Ramesh doodh',
+    first: 'रमेश',
+    firstLatin: 'ramesh',
+    nickname: 'दूध वाले',
+    nicknameLatin: 'doodh wale',
+    phone: '9876543205',
+    balance: 1200,
+  },
+  {
+    id: 'c6',
+    name: 'सुनीता बहन',
+    latin: 'Sunita behan',
+    first: 'सुनीता',
+    firstLatin: 'sunita',
+    nickname: null,
+    phone: '9876543206',
+    balance: 150,
+  },
+  {
+    id: 'c7',
+    name: 'इरफान भाई',
+    latin: 'Irfan bhai',
+    first: 'इरफान',
+    firstLatin: 'irfan',
+    nickname: null,
+    phone: '9876543207',
+    balance: 2100,
+  },
+  {
+    id: 'c8',
+    name: 'यादव जी',
+    latin: 'Yadav ji',
+    first: 'यादव',
+    firstLatin: 'yadav',
+    nickname: null,
+    phone: '9876543208',
+    balance: 0,
+  },
+];
+
+if (typeof module !== 'undefined') module.exports = { SEED_CUSTOMERS };

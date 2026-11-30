@@ -1,0 +1,17 @@
+{
+  "name": "bolo-khata",
+  "version": "1.0.0",
+  "description": "Voice-first udhaar ledger for kirana shopkeepers. Speak the entry, it reads it back.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/parser.test.js"
+  },
+  "keywords": ["voice", "hindi", "kirana", "udhaar", "india", "speech"],
+  "license": "MIT",
+  "private": true,
+  "dependencies": {},
+  "engines": {
+    "node": ">=18"
+  }
+}
