@@ -185,9 +185,5 @@ MIT. Built by Maanav Ghai.
 `docs/index.html` is the whole app inlined into one self-contained file
 (66 KB, no external requests), built by `node build-standalone.js`.
 
-To publish it: repo **Settings → Pages → Source: Deploy from a branch →
-Branch: `main`, folder: `/docs` → Save.** Live in about a minute at
-`https://<user>.github.io/bolo-khata/`.
-
 GitHub Pages serves over HTTPS, which is what the microphone needs. The
 Docker build and the Pages build run the same code.
